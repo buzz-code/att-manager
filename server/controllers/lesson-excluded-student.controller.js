@@ -40,6 +40,10 @@ export async function getEditData(req, res) {
     ]);
     res.json({
         error: null,
-        data: { students, lessons }
+        data: {
+            students,
+            // show the lesson key next to the name, to tell apart lessons with the same name
+            lessons: lessons.map(lesson => ({ ...lesson, name: `${lesson.name} (${lesson.key})` })),
+        }
     });
 }
